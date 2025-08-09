@@ -1,0 +1,73 @@
+/* Edge Triggers */
+.edge-trigger {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: 40px;
+  z-index: 90;
+  transition: all 0.3s ease;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.edge-trigger.left {
+  left: 0;
+  background: linear-gradient(90deg, rgba(255,42,109,0.3), transparent);
+}
+
+.edge-trigger.right {
+  right: 0;
+  background: linear-gradient(270deg, rgba(5,217,232,0.3), transparent);
+}
+
+.edge-trigger.visible {
+  opacity: 1;
+}
+
+.edge-trigger:hover {
+  width: 60px;
+}
+
+/* Rotated Text */
+.rotated-text {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.edge-trigger.left .rotated-text {
+  left: 10px;
+}
+
+.edge-trigger.right .rotated-text {
+  right: 10px;
+}
+
+.rotated-text span {
+  display: block;
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+  text-shadow: 0 0 5px currentColor;
+  transition: all 0.3s ease;
+}
+
+.edge-trigger.left .rotated-text span {
+  color: var(--neon-pink);
+}
+
+.edge-trigger.right .rotated-text span {
+  color: var(--neon-blue);
+}
+
+.edge-trigger:hover .rotated-text span {
+  text-shadow: 0 0 10px currentColor;
+  transform: rotate(0deg) !important;
+}

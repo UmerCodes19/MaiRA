@@ -1,0 +1,44 @@
+/* Cyberpunk Color Palette */
+@import "tailwindcss";
+
+:root {
+  --neon-pink: #ff2a6d;
+  --neon-blue: #05d9e8;
+  --neon-purple: #d300c5;
+  --dark-bg: #0d0221;
+  --darker-bg: #02010a;
+  --text-primary: #ffffff;
+  --text-glow: rgba(5, 217, 232, 0.7);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', 'Courier New', monospace;
+  background-color: var(--darker-bg);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Cyberpunk text effects */
+h1, h2, h3 {
+  text-shadow: 0 0 10px var(--neon-blue), 
+               0 0 20px var(--neon-blue);
+  letter-spacing: 1px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  background: var(--dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neon-pink);
+  border-radius: 5px;
+}

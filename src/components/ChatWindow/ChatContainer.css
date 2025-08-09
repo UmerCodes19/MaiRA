@@ -1,0 +1,113 @@
+.chat-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 20px;
+}
+
+.chat-window {
+  position: relative; /* so layers inside can be positioned */
+  width: 800px;
+  max-width: 90%;
+  height: 80vh;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+background: rgba(13, 2, 33, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--neon-blue);
+  box-shadow: 0 0 15px var(--neon-blue),
+              inset 0 0 10px var(--neon-blue);
+  border-radius: 8px;
+  overflow: hidden;
+
+}
+
+/* Layer for messages */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative;
+    z-index: 1;
+
+}
+
+/* Live2D model layer */
+.model-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  pointer-events: none; /* so it doesn't block clicks */
+
+  
+}
+
+/* Input box always on top */
+.input-layer {
+  position: relative;
+    z-index: 1000;
+
+}
+
+
+/* For tablets and below */
+@media (max-width: 768px) {
+  .chat-window {
+    width: 95%;
+    height: 85vh;
+    max-width: none;
+    border-radius: 6px;
+    padding: 0;
+  }
+
+  .messages-container {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .input-container {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .cyber-input {
+    font-size: 0.9rem;
+    padding: 0.7rem;
+  }
+
+  .cyber-btn {
+    padding: 0 1rem;
+    font-size: 0.9rem;
+  }
+
+  .chat-message {
+    max-width: 85%;
+  }
+}
+
+/* For very small phones */
+@media (max-width: 480px) {
+  .chat-window {
+    height: 90vh;
+  }
+
+  .message-bubble {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .message-sender {
+    font-size: 0.8rem;
+  }
+}

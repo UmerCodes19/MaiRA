@@ -1,0 +1,113 @@
+.chat-message {
+  max-width: 70%;
+  margin-bottom: 1.5rem;
+  position: relative;
+      z-index: 999; /* above model */
+
+}
+
+.message-bubble {
+max-width: 90%;
+  word-wrap: break-word;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  position: relative;
+      z-index: 999; /* above model */
+
+}
+
+.message-sender {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* User (You) bubble - right side */
+.user-message {
+  margin-left: auto;
+}
+
+.user-bubble {
+  background: rgba(5, 217, 232, 0.15);
+  border: 1px solid var(--neon-blue);
+  color: var(--text-primary);
+  padding: 1rem 1.2rem;
+  border-radius: 1.5rem 1.5rem 0.25rem 1.5rem;
+  position: relative;
+  box-shadow: 0 0 10px rgba(5, 217, 232, 0.3);
+    z-index: 999; /* above model */
+
+}
+
+/* Maira's bubble - left side with cyberpunk flair */
+.maira-message {
+  margin-right: auto;
+}
+
+.maira-bubble {
+  background: rgba(255, 42, 109, 0.15);
+  border: 1px solid var(--neon-pink);
+  color: var(--text-primary);
+  padding: 1rem 1.2rem;
+  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
+  position: relative;
+  box-shadow: 0 0 10px rgba(255, 42, 109, 0.3);
+    z-index: 999; /* above model */
+
+}
+
+/* Manga-style tail for Maira's bubble */
+.maira-bubble::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-right-color: var(--neon-pink);
+  border-left: 0;
+  margin-left: -10px;
+  margin-bottom: -1px;
+  filter: drop-shadow(0 0 2px var(--neon-pink));
+}
+
+/* Optional: Add cyberpunk glitch effect to Maira's name */
+.maira-message .message-sender {
+  color: var(--neon-pink);
+  text-shadow: 0 0 5px var(--neon-pink);
+}
+
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-primary);
+  border-radius: 50%;
+  animation: typingBounce 1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
