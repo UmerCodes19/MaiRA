@@ -20,6 +20,10 @@
 
 ## Interactive Capabilities
 
+<div align="center">
+  <img src="docs/assets/maira-preview.png" alt="MaiRA Preview" width="800" />
+</div>
+
 - **Live2D Character Stage:** Renders Cubism models on canvas using `pixi.js` (`v6.5.10`), `pixi-live2d-display`, and `src/live2d/`, with 8 models bundled in `public/models/` (`Haru`, `Hiyori`, `HoshinoAi`, `Mao`, `Mark`, `Natori`, `Rice`, `Wanko`).
 - **Neural Voice & Lip-Sync:** Speaks replies through Puter.js neural TTS (`puter.ai.txt2speech` in `src/utils/tts.js`), analyzes audio frequencies with the Web Audio API (`AnalyserNode`), and animates `ParamMouthOpenY` (`src/utils/lipsync.js`).
 - **Persona-Guided Chat:** Sends conversation history to OpenRouter (`meta-llama/llama-3.1-8b-instruct` in `src/utils/aiClient.js`).
