@@ -1,7 +1,7 @@
 <div align="center">
-  <h1>✨ MaiRA — Interactive Live2D AI Companion</h1>
+  <h1>MaiRA</h1>
 
-  **My Artificial Intelligence Resource for All — a browser-based AI companion featuring real-time Live2D character rendering, neural TTS with audio-driven lip-sync, and OpenRouter chat.**
+  **My Artificial Intelligence Resource for All — an interactive Live2D AI companion with neural text-to-speech, Web Audio lip-sync, and a 3D Vanta backdrop.**
 
   ![React](https://img.shields.io/badge/React-19-DB2777?style=for-the-badge&logo=react&logoColor=white)
   ![Live2D](https://img.shields.io/badge/Live2D-PixiJS-6D28D9?style=for-the-badge)
@@ -9,42 +9,25 @@
   ![Vite](https://img.shields.io/badge/Vite-SPA-1E1B4B?style=for-the-badge&logo=vite&logoColor=white)
 
   <p>
-    <a href="#-what-is-maira">Overview</a> &bull;
-    <a href="#-core-pillars--features">Features</a> &bull;
-    <a href="#%EF%B8%8F-architecture--tech-stack">Architecture</a> &bull;
-    <a href="#-getting-started">Getting Started</a> &bull;
+    <a href="#interactive-capabilities">Capabilities</a> &bull;
+    <a href="#avatar--audio-pipeline">Pipeline</a> &bull;
+    <a href="#running-the-app">Run Locally</a> &bull;
     <a href="https://maira-sigma.vercel.app">Live Demo</a>
   </p>
 </div>
 
 ---
 
-## 📖 What is MaiRA?
+## Interactive Capabilities
 
-**MaiRA** (*My Artificial Intelligence Resource for All*) brings together an interactive Live2D avatar, a 3D Vanta.js backdrop, neural text-to-speech, and conversational AI in a focused, full-screen React web experience.
-
----
-
-## ✨ Core Pillars & Features
-
-### 1. Live2D Character Rendering
-- **PixiJS + Cubism Framework:** Renders animated Live2D models on canvas via `pixi.js` (`v6.5.10`), `pixi-live2d-display`, and `src/live2d/`.
-- **8 Bundled Models:** Includes `Haru`, `Hiyori`, `HoshinoAi`, `Mao`, `Mark`, `Natori`, `Rice`, and `Wanko` ready in `public/models/`.
-
-### 2. Neural TTS & Real-Time Lip-Sync
-- **Speech Synthesis:** Uses Puter.js neural TTS (`puter.ai.txt2speech` in `src/utils/tts.js`) with automatic user-interaction fallback for browser autoplay policies.
-- **Audio-Driven Mouth Movement:** Analyzes playback frequencies with the Web Audio API (`AnalyserNode`) and drives the Live2D model's `ParamMouthOpenY` parameter (`src/utils/lipsync.js`).
-
-### 3. Conversational AI
-- **OpenRouter Integration:** `src/utils/aiClient.js` sends persona-guided prompts and conversation history to OpenRouter (`meta-llama/llama-3.1-8b-instruct`).
-
-### 4. Atmospheric UI & Edge Trays
-- **3D Backdrop:** Vanta.js / Three.js animated background (`AnimatedBackground.jsx`) with Framer Motion transitions.
-- **Edge-Triggered Trays:** Hovering the left or right screen edges (`EdgeTrigger.jsx`) reveals slide-out `SettingsTray` and `ToolsTray` panels.
+- **Live2D Character Stage:** Renders Cubism models on canvas using `pixi.js` (`v6.5.10`), `pixi-live2d-display`, and `src/live2d/`, with 8 models bundled in `public/models/` (`Haru`, `Hiyori`, `HoshinoAi`, `Mao`, `Mark`, `Natori`, `Rice`, `Wanko`).
+- **Neural Voice & Lip-Sync:** Speaks replies through Puter.js neural TTS (`puter.ai.txt2speech` in `src/utils/tts.js`), analyzes audio frequencies with the Web Audio API (`AnalyserNode`), and animates `ParamMouthOpenY` (`src/utils/lipsync.js`).
+- **Persona-Guided Chat:** Sends conversation history to OpenRouter (`meta-llama/llama-3.1-8b-instruct` in `src/utils/aiClient.js`).
+- **3D Backdrop & Edge Trays:** Pairs a Vanta.js / Three.js animated background (`AnimatedBackground.jsx`) with edge-hover triggers (`EdgeTrigger.jsx`) for slide-out `SettingsTray` and `ToolsTray` panels.
 
 ---
 
-## 🏗️ Architecture & Tech Stack
+## Avatar & Audio Pipeline
 
 ```mermaid
 flowchart LR
@@ -73,60 +56,30 @@ flowchart LR
     App --- BG
 ```
 
-### Tech Stack
-- **Frontend:** React 19, Vite, React Router, Tailwind CSS v4, Framer Motion, Zustand
-- **2D / 3D Graphics:** PixiJS (`v6.5.10`), `pixi-live2d-display`, Live2D Cubism Framework, Three.js, Vanta
-- **AI & Speech:** OpenRouter API (`meta-llama/llama-3.1-8b-instruct`), Puter.js (`puter.ai.txt2speech`), Web Audio API
-
-### Project Structure
-```text
-MaiRA/
-├── public/models/              # Bundled Live2D character models
-├── src/
-│   ├── components/
-│   │   ├── ChatWindow/         # ChatContainer, ChatBubble, InputBox
-│   │   ├── SlideTray/          # SlideTray, SettingsTray, ToolsTray
-│   │   ├── AnimatedBackground.jsx
-│   │   └── EdgeTrigger.jsx
-│   ├── live2d/                 # Live2DLoader and Cubism Core / Framework
-│   ├── pages/                  # Landing and Chat pages
-│   ├── utils/                  # aiClient.js, tts.js, lipsync.js, MairaLive2D.jsx
-│   └── App.jsx
-├── index.html
-├── package.json
-└── vite.config.js
-```
+- **UI & State:** React 19, Vite, React Router, Tailwind CSS v4, Framer Motion, Zustand
+- **Graphics & Motion:** PixiJS (`v6.5.10`), `pixi-live2d-display`, Live2D Cubism Framework, Three.js, Vanta
+- **AI & Audio:** OpenRouter API, Puter.js (`puter.ai.txt2speech`), Web Audio API
 
 ---
 
-## 🚀 Getting Started
+## Running the App
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18+)
-- An [OpenRouter](https://openrouter.ai/) API key
+**Prerequisites:** [Node.js](https://nodejs.org/) (v18+) and an [OpenRouter](https://openrouter.ai/) API key.
 
-### Installation & Local Development
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/UmerCodes19/MaiRA.git
-   cd MaiRA
-   ```
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-3. **Configure environment:**
-   Create a `.env` file in the project root:
-   ```env
-   VITE_OPENROUTER_API_KEY=your_openrouter_api_key
-   ```
-4. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-
-### Build & Lint
 ```bash
+git clone https://github.com/UmerCodes19/MaiRA.git
+cd MaiRA
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```env
+VITE_OPENROUTER_API_KEY=your_openrouter_api_key
+```
+
+```bash
+npm run dev       # Start local dev server
 npm run build     # Production build
 npm run preview   # Preview production bundle
 npm run lint      # Run ESLint
